@@ -19,5 +19,5 @@ services:
           property: connectionString
       - key: SAHAAYA_SECRET_KEY
         generateValue: true
-      - key: SAHAAYA_DEBUG
+      - key: DEBUG
         value: "false"

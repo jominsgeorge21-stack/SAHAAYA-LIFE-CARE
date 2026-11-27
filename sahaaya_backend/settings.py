@@ -10,7 +10,10 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DEBUG = os.environ.get("SAHAAYA_DEBUG", "True").lower() in {"1", "true", "yes"}
+DEBUG = os.environ.get(
+    "DEBUG",
+    os.environ.get("SAHAAYA_DEBUG", "True"),
+).strip().lower() in {"1", "true", "yes"}
 
 SECRET_KEY = os.environ.get("SAHAAYA_SECRET_KEY")
 if not SECRET_KEY:
