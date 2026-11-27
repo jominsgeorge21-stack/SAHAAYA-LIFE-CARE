@@ -3,6 +3,7 @@
 from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path, re_path
+from django.views.generic import RedirectView
 from django.views.static import serve
 
 from .views import serve_frontend_page
@@ -16,6 +17,7 @@ urlpatterns = [
     path("api/notifications/", include("notifications.urls")),
     path("api/reports/", include("reports.urls")),
     # Frontend HTML pages
+    path("favicon.ico", RedirectView.as_view(url="/static/images/logo.png", permanent=True)),
     path("", serve_frontend_page, {"page_name": "index.html"}, name="home"),
     path("index.html", serve_frontend_page, {"page_name": "index.html"}, name="home-html"),
     path("login.html", serve_frontend_page, {"page_name": "login.html"}, name="login-html"),
@@ -40,9 +42,11 @@ urlpatterns = [
         name="admin-dashboard-html",
     ),
     path("reports.html", serve_frontend_page, {"page_name": "reports.html"}, name="reports-html"),
-    # Static frontend assets (css/, js/, images/)
-    path("favicon.ico", serve, {"document_root": settings.BASE_DIR / "images", "path": "logo.png"}),
-    re_path(r"^css/(?P<path>.*)$", serve, {"document_root": settings.BASE_DIR / "css"}),
-    re_path(r"^js/(?P<path>.*)$", serve, {"document_root": settings.BASE_DIR / "js"}),
-    re_path(r"^images/(?P<path>.*)$", serve, {"document_root": settings.BASE_DIR / "images"}),
 ]
+
+if settings.DEBUG:
+    urlpatterns += [
+        re_path(r"^css/(?P<path>.*)$", serve, {"document_root": settings.BASE_DIR / "css"}),
+        re_path(r"^js/(?P<path>.*)$", serve, {"document_root": settings.BASE_DIR / "js"}),
+        re_path(r"^images/(?P<path>.*)$", serve, {"document_root": settings.BASE_DIR / "images"}),
+    ]
