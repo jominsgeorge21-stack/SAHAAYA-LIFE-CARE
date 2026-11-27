@@ -62,8 +62,20 @@
     return "http://127.0.0.1:8000";
   }
 
+  function isSahaayaVercelDeployment() {
+    const hostname =
+      typeof window !== "undefined" && window.location
+        ? window.location.hostname.toLowerCase()
+        : "";
+    return (
+      hostname === "sahaaya-life-care.vercel.app" ||
+      (hostname.startsWith("sahaaya-life-care-") && hostname.endsWith(".vercel.app"))
+    );
+  }
+
   function canUseStaticAdapter() {
     return (
+      !isSahaayaVercelDeployment() &&
       !getConfiguredApiBase() &&
       (!isLocalHostEnv() || isStaticPreviewPort()) &&
       typeof window !== "undefined" &&
@@ -204,6 +216,9 @@
       if (canUseStaticAdapter()) {
         markStaticFallbackActive();
         return window.SahaayaStaticAdapter.handle(path, options);
+      }
+      if (isSahaayaVercelDeployment()) {
+        throw new Error("SAHAAYA is temporarily unable to reach its service. Please try again later.");
       }
       throw new Error(
         "Unable to reach the SAHAAYA Django server. Ensure 'python manage.py runserver' is running."
