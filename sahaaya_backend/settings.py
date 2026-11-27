@@ -10,10 +10,14 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+IS_VERCEL = os.environ.get("VERCEL", "").lower() in {"1", "true"}
+DEFAULT_DEBUG = "False" if IS_VERCEL else "True"
 DEBUG = os.environ.get(
     "DEBUG",
-    os.environ.get("SAHAAYA_DEBUG", "True"),
+    os.environ.get("SAHAAYA_DEBUG", DEFAULT_DEBUG),
 ).strip().lower() in {"1", "true", "yes"}
+if IS_VERCEL:
+    DEBUG = False
 
 SECRET_KEY = os.environ.get("SAHAAYA_SECRET_KEY")
 if not SECRET_KEY:
@@ -29,6 +33,16 @@ ALLOWED_HOSTS = [
     ).split(",")
     if host.strip()
 ]
+if IS_VERCEL:
+    for vercel_host in (
+        os.environ.get("VERCEL_URL"),
+        os.environ.get("VERCEL_BRANCH_URL"),
+        os.environ.get("VERCEL_PROJECT_PRODUCTION_URL"),
+        "sahaaya-life-care.vercel.app",
+    ):
+        if vercel_host and vercel_host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(vercel_host)
+
 RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
