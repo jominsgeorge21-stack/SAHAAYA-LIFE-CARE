@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="SAHAAYA connects people with trusted personal assistants for everyday support and assistance. More Than Assistance, A Touch of Care."
+  />
+  <title>SAHAAYA — Reliable Personal Assistant Booking</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127r3" />
+  <link rel="stylesheet" href="css/responsive.css?v=20261127r3" />
+</head>
+<body>
+  <!-- ========================
+       1. Sticky Navigation Bar
+       ======================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="#home" class="brand" aria-label="SAHAAYA Home">
+        <img
+          src="images/logo.png"
+          alt="SAHAAYA logo"
+          class="brand-logo"
+          width="42"
+          height="42"
+        />
+        <span class="brand-wordmark">
+          <span class="brand-name">SAHAAYA</span>
+          <span class="brand-sub">PERSONAL ASSISTANCE SERVICE</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About Us</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline-navy">Login</a>
+          <a href="register.html" class="btn btn-nav-primary">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================
+         2. Hero Section
+         ======================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-tagline">
+            <span class="tagline-dot" aria-hidden="true"></span>
+            <span>More Than Assistance, A Touch of Care.</span>
+          </div>
+
+          <h1 class="hero-title">
+            Reliable Assistance, <span>Whenever You Need It.</span>
+          </h1>
+
+          <p class="hero-description">
+            SAHAAYA connects people with trusted personal assistants for everyday
+            support and assistance.
+          </p>
+
+          <div class="hero-actions">
+            <a href="booking.html" class="btn btn-primary">
+              <span>Book an Assistant</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a
+              href="register.html?role=assistant"
+              class="btn btn-secondary"
+            >
+              <span>Become an Assistant</span>
+            </a>
+          </div>
+
+          <div class="hero-pillars" aria-label="Platform Commitments">
+            <div class="hero-pillar">
+              <div class="hero-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Trusted Screening</h3>
+                <p>Identity-verified assistants for peace of mind.</p>
+              </div>
+            </div>
+
+            <div class="hero-pillar">
+              <div class="hero-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <div>
+                <h3>Flexible Booking</h3>
+                <p>Schedule single tasks or regular daily help.</p>
+              </div>
+            </div>
+
+            <div class="hero-pillar">
+              <div class="hero-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Human-First Care</h3>
+                <p>Courteous support tailored to your routine.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-image-frame">
+            <img
+              src="images/hero-image.jpg"
+              alt="A personal assistant collaborating warmly with a client at a sunlit table"
+            />
+          </div>
+
+          <div class="hero-floating-card" aria-label="Platform standard">
+            <div class="floating-badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="floating-badge-title">Dedicated Everyday Support</div>
+              <p class="floating-badge-text">
+                Structured booking, verified assistants, and clear task updates.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         3. About Us Section
+         ======================== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-image-wrap">
+            <img
+              src="images/about-assistance.jpg"
+              alt="Personal assistant helping organize a daily schedule with a senior client"
+            />
+          </div>
+          <div class="about-quote-card">
+            <p>"More Than Assistance, A Touch of Care."</p>
+            <span>Built to bring dependability, dignity, and ease into everyday routines.</span>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-eyebrow">About Us</span>
+          <h2 class="section-title">
+            A Helping Hand, A Caring Heart.
+          </h2>
+          <p class="about-lead">
+            Sahaaya – Life Care Personal Assistance Service is dedicated to providing compassionate, reliable, and personalised assistance to individuals who need support in their everyday lives.
+          </p>
+          <span class="section-eyebrow">Mission</span>
+          <p class="about-text">
+           Is to make daily living easier, safer, and more comfortable through professional assistance, genuine care, and a human-centred approach.
+          </p>
+          <span class="section-eyebrow">Vision</span>
+          <p class="about-text">
+          "To build a world where everyone feels supported, respected, valued, and cared for."
+          </p>
+          <div class="about-pillars">
+            <div class="about-pillar">
+              <div class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Verification &amp; Reliability</h3>
+                <p>
+                  Every assistant profile follows a structured onboarding and
+                  identity check before accepting client bookings.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-pillar">
+              <div class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Clear Scheduling &amp; Coordination</h3>
+                <p>
+                  Clients define task scope, timing, and preferences upfront so
+                  expectations stay transparent from request to completion.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-pillar">
+              <div class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <polyline points="16 11 18 13 22 9"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Respectful Personal Care</h3>
+                <p>
+                  Whether helping a working professional or supporting an aging
+                  parent, service is delivered with patience and warmth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         4. Services Section
+         ======================== -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Our Services</span>
+          <h2 class="section-title">Everyday Assistance Tailored to Your Life</h2>
+          <p class="section-subtitle">
+            Choose from dedicated personal support categories designed to save
+            time, reduce stress, and provide attentive care whenever you need an
+            extra hand.
+          </p>
+        </div>
+
+        <div class="services-filter reveal" role="group" aria-label="Filter services by category">
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">
+            All Services
+          </button>
+          <button type="button" class="filter-pill" data-filter="daily" aria-pressed="false">
+            Daily Living
+          </button>
+          <button type="button" class="filter-pill" data-filter="care" aria-pressed="false">
+            Care &amp; Escort
+          </button>
+          <button type="button" class="filter-pill" data-filter="organization" aria-pressed="false">
+            Organization
+          </button>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <article class="service-card reveal" data-category="daily">
+            <div class="service-card-media">
+              <img
+                src="images/service-errands.jpg"
+                alt="Personal assistant arriving with groceries and a checklist"
+              />
+              <span class="service-tag">Daily Living</span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
+                </div>
+                <h3 class="service-card-title">Daily Errands &amp; Shopping</h3>
+              </div>
+              <p class="service-card-desc">
+                Dependable help with grocery runs, pharmacy pickups, parcel
+                drop-offs, and routine local errands.
+              </p>
+              <ul class="service-list">
+                <li>Grocery and fresh produce shopping</li>
+                <li>Pharmacy and prescription pickups</li>
+                <li>Courier, bank, and utility errands</li>
+              </ul>
+              <a
+                href="booking.html?service=Daily%20Errands%20%26%20Shopping"
+                class="service-card-cta"
+              >
+                <span>Request This Service</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="service-card reveal" data-category="care">
+            <div class="service-card-media">
+              <img
+                src="images/service-elder-care.jpg"
+                alt="Personal assistant sharing supportive conversation with an older adult"
+              />
+              <span class="service-tag">Care &amp; Escort</span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                </div>
+                <h3 class="service-card-title">Elder &amp; Companion Care</h3>
+              </div>
+              <p class="service-card-desc">
+                Warm, attentive non-medical companionship and routine support to
+                keep older family members comfortable and engaged.
+              </p>
+              <ul class="service-list">
+                <li>Friendly conversation and daily check-ins</li>
+                <li>Routine reminders and mealtime help</li>
+                <li>Walks, reading, and light assistance</li>
+              </ul>
+              <a
+                href="booking.html?service=Elder%20%26%20Companion%20Care"
+                class="service-card-cta"
+              >
+                <span>Request This Service</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="service-card reveal" data-category="care">
+            <div class="service-card-media">
+              <img
+                src="images/service-escort.jpg"
+                alt="Personal assistant holding a door open for a client arriving at an appointment"
+              />
+              <span class="service-tag">Care &amp; Escort</span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <h3 class="service-card-title">Appointment &amp; Travel Escort</h3>
+              </div>
+              <p class="service-card-desc">
+                Reliable door-to-door accompaniment for clinic visits, official
+                errands, and local transit trips.
+              </p>
+              <ul class="service-list">
+                <li>Clinic and check-up accompaniment</li>
+                <li>Waiting-room and paperwork support</li>
+                <li>Safe pickup and return coordination</li>
+              </ul>
+              <a
+                href="booking.html?service=Appointment%20%26%20Travel%20Escort"
+                class="service-card-cta"
+              >
+                <span>Request This Service</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="service-card reveal" data-category="organization">
+            <div class="service-card-media">
+              <img
+                src="images/service-scheduling.jpg"
+                alt="Personal assistant organizing folders and daily calendar on a clean desk"
+              />
+              <span class="service-tag">Organization</span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <h3 class="service-card-title">Scheduling &amp; Admin Support</h3>
+              </div>
+              <p class="service-card-desc">
+                Stay ahead of busy weeks with organized calendars, personal
+                reminders, and neat household paperwork.
+              </p>
+              <ul class="service-list">
+                <li>Appointment and calendar coordination</li>
+                <li>Bill due-date and renewal tracking</li>
+                <li>Personal filing and document sorting</li>
+              </ul>
+              <a
+                href="booking.html?service=Scheduling%20%26%20Admin%20Support"
+                class="service-card-cta"
+              >
+                <span>Request This Service</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="service-card reveal" data-category="organization">
+            <div class="service-card-media">
+              <img
+                src="images/service-home-org.jpg"
+                alt="Personal assistant neatly organizing linens and storage baskets on white shelves"
+              />
+              <span class="service-tag">Organization</span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                </div>
+                <h3 class="service-card-title">Home Organization &amp; Setup</h3>
+              </div>
+              <p class="service-card-desc">
+                Practical hands-on assistance for decluttering spaces, sorting
+                wardrobes, and preparing your home smoothly.
+              </p>
+              <ul class="service-list">
+                <li>Pantry, study, and closet organizing</li>
+                <li>Unpacking and home setup support</li>
+                <li>Light daily household upkeep tasks</li>
+              </ul>
+              <a
+                href="booking.html?service=Home%20Organization%20%26%20Setup"
+                class="service-card-cta"
+              >
+                <span>Request This Service</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="service-card reveal" data-category="daily">
+            <div class="service-card-media">
+              <img
+                src="images/service-events.jpg"
+                alt="Personal assistant setting glassware and napkins on a bright dining table"
+              />
+              <span class="service-tag">Daily Living</span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </div>
+                <h3 class="service-card-title">Event &amp; Hospitality Help</h3>
+              </div>
+              <p class="service-card-desc">
+                Extra support for hosting family gatherings, home celebrations,
+                and day-of guest coordination without the overwhelm.
+              </p>
+              <ul class="service-list">
+                <li>Pre-event setup and supply runs</li>
+                <li>Guest welcome and table arrangement</li>
+                <li>Organized post-gathering wrap-up</li>
+              </ul>
+              <a
+                href="booking.html?service=Event%20%26%20Hospitality%20Help"
+                class="service-card-cta"
+              >
+                <span>Request This Service</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         5. How It Works Section
+         ======================== -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">How It Works</span>
+          <h2 class="section-title">Simple, Structured &amp; Transparent Flow</h2>
+          <p class="section-subtitle">
+            Whether you are looking to book reliable everyday support or join
+            SAHAAYA as a personal assistant, every step is designed for clarity.
+          </p>
+
+          <div class="hiw-tabs" role="tablist" aria-label="Workflow perspective">
+            <button
+              type="button"
+              class="tab-btn active"
+              data-tab="clients-flow"
+              role="tab"
+              aria-selected="true"
+              aria-controls="clients-flow"
+            >
+              For Clients
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              data-tab="assistants-flow"
+              role="tab"
+              aria-selected="false"
+              aria-controls="assistants-flow"
+            >
+              For Assistants
+            </button>
+          </div>
+        </div>
+
+        <!-- Client Flow -->
+        <div class="steps-panel active" id="clients-flow" role="tabpanel">
+          <div class="steps-grid">
+            <article class="step-card reveal">
+              <div class="step-header">
+                <span class="step-number">Step 01</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3>Select Your Service</h3>
+              <p>
+                Choose the assistance category, describe your task needs, and
+                pick a convenient date and time slot.
+              </p>
+            </article>
+
+            <article class="step-card reveal">
+              <div class="step-header">
+                <span class="step-number">Step 02</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+              </div>
+              <h3>Match with an Assistant</h3>
+              <p>
+                Get paired with an approved, verified personal assistant whose
+                skills and schedule align with your request.
+              </p>
+            </article>
+
+            <article class="step-card reveal">
+              <div class="step-header">
+                <span class="step-number">Step 03</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <path d="m9 15 2 2 4-4"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3>Confirm Booking Details</h3>
+              <p>
+                Review task scope, duration, and clear booking terms before
+                finalizing your appointment.
+              </p>
+            </article>
+
+            <article class="step-card reveal">
+              <div class="step-header">
+                <span class="step-number">Step 04</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <h3>Receive Caring Support</h3>
+              <p>
+                Follow booking status from start to completion and share
+                service feedback to uphold platform quality.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Assistant Flow -->
+        <div class="steps-panel" id="assistants-flow" role="tabpanel">
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-header">
+                <span class="step-number">Step 01</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+              </div>
+              <h3>Create Your Profile</h3>
+              <p>
+                Register as an assistant and outline your service strengths,
+                preferred areas, and weekly availability.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-header">
+                <span class="step-number">Step 02</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3>Complete Verification</h3>
+              <p>
+                Submit identity and background information for admin review to
+                earn verified assistant status on SAHAAYA.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-header">
+                <span class="step-number">Step 03</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3>Accept Matching Tasks</h3>
+              <p>
+                Review structured client booking requests with clear scope and
+                timing before confirming availability.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-header">
+                <span class="step-number">Step 04</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </div>
+              </div>
+              <h3>Deliver Trusted Care</h3>
+              <p>
+                Complete assignments punctually with professionalism and track
+                completed bookings through your web dashboard.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         6. Why Choose SAHAAYA
+         ======================== -->
+    <section class="section why-section" id="why-choose">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Why Choose SAHAAYA</span>
+          <h2 class="section-title">Built on Safety, Clarity &amp; Care</h2>
+          <p class="section-subtitle">
+            Every workflow inside SAHAAYA is engineered to give clients,
+            families, and personal assistants a dependable web platform.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Verified Assistants</h3>
+            <p>
+              Assistants undergo structured profile validation and admin
+              approval before becoming bookable on the platform.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Transparent Booking Scope</h3>
+            <p>
+              Clear task descriptions, scheduled durations, and status updates
+              prevent misunderstandings between clients and assistants.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>On-Time Reliability</h3>
+            <p>
+              Time-slot scheduling and real-time booking notifications keep
+              appointments and errands running on track.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>Privacy &amp; Role Security</h3>
+            <p>
+              Dedicated role-based web workflows separate customer bookings,
+              assistant tasks, and administrative oversight cleanly.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Accessible Web Experience</h3>
+            <p>
+              Designed cleanly for desktop, tablet, and browser screens so
+              any family member can book or manage support with ease.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <h3>Care-First Philosophy</h3>
+            <p>
+              Guided by our promise — "More Than Assistance, A Touch of Care" —
+              every interaction prioritizes respect and empathy.
+            </p>
+          </article>
+        </div>
+
+        <div class="cta-banner reveal">
+          <div>
+            <h3>Ready for Dependable Everyday Support?</h3>
+            <p>
+              Schedule a trusted personal assistant or apply to offer your
+              skills on SAHAAYA.
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="booking.html" class="btn btn-sky">
+              Book an Assistant
+            </a>
+            <a
+              href="register.html?role=assistant"
+              class="btn btn-outline-light"
+            >
+              Become an Assistant
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         7. Contact Section
+         ======================== -->
+    <section class="section section-soft" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Contact Us</span>
+          <h2 class="section-title">Have Questions? Let’s Connect</h2>
+          <p class="section-subtitle">
+            Reach out for booking guidance, assistant onboarding questions, or
+            general platform support through our web inquiry desk.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="contact-info-list">
+              <div class="contact-info-card">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Connect Email</h3>
+                  <p>sahaayalife@gmail.com</p>
+                  <h3>Connect Phone</h3>
+                  <p>9526494729</p>
+                </div>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Assistance Coordination Hours</h3>
+                  <p>Monday – Sunday, 6:00 AM – 11:00 PM</p>
+                </div>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Platform Format</h3>
+                  <p>Web-based booking &amp; management portal</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-box">
+              <h3 class="faq-box-title">Quick Answers</h3>
+
+              <div class="faq-item open">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="true"
+                >
+                  <span>How do I book a personal assistant on SAHAAYA?</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="faq-answer">
+                  Click "Book an Assistant", pick the service category you need,
+                  choose your preferred date and time slot, and submit your task
+                  requirements directly through the website.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                >
+                  <span>What types of tasks are covered?</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="faq-answer">
+                  SAHAAYA focuses on non-medical everyday assistance: errands,
+                  shopping, elder companionship, appointment escorting, personal
+                  scheduling, home organization, and event support.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                >
+                  <span>How can someone register as an assistant?</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="faq-answer">
+                  Use the "Become an Assistant" or "Register" button, select the
+                  Assistant role, and complete your profile for verification.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card reveal">
+            <h3>Send an Inquiry</h3>
+            <p class="contact-form-sub">
+              Fill in your details below and our support desk will follow up.
+            </p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-feedback" role="status" aria-live="polite"></div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contactName">Full Name</label>
+                  <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    class="form-control"
+                    placeholder="Enter your name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEmail">Email Address</label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    class="form-control"
+                    placeholder="@gmail.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactTopic">Inquiry Topic</label>
+                <select id="contactTopic" name="topic" class="form-control">
+                  <option value="Booking Assistance">Booking Assistance</option>
+                  <option value="Assistant Onboarding">Assistant Onboarding</option>
+                  <option value="Service Scope Question">Service Scope Question</option>
+                  <option value="General Support">General Support</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage">Message</label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  class="form-control"
+                  placeholder="Share how we can help..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <span>Send Message</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================
+       8. Footer
+       ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="footer-brand">
+            <span class="footer-logo-wrap">
+              <img src="images/logo.png" alt="SAHAAYA emblem" width="36" height="36" />
+            </span>
+            <span class="footer-brand-name">SAHAAYA</span>
+          </a>
+          <p class="footer-tagline">"More Than Assistance, A Touch of Care."</p>
+          <p class="footer-desc">
+            A trusted personal assistant booking web platform connecting clients
+            with verified everyday support through structured scheduling and
+            compassionate care.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform Portals</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="booking.html">Book an Assistant</a>
+            </li>
+            <li>
+              <a href="register.html?role=assistant">Become an Assistant</a>
+            </li>
+            <li>
+              <a href="login.html">Member Login</a>
+            </li>
+            <li>
+              <a href="register.html">Create Account</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Sahaaya Overview</h3>
+          <div class="footer-note-box">
+            <strong>SAHAAYA LIFE CARE </strong>
+            <p>PERSONAL ASSISTANCE SERVICE</p>
+            <p>COMPASSION • TRUST • SUPPORT</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SAHAAYA Personal Assistant Booking Platform. All rights reserved.</p>
+        <p>Website-Only Platform &bull; Built with Sahaaya Life &amp; Sahaaya.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast & Back to Top -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-message"></span>
+  </div>
+
+  <button
+    type="button"
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Back to top"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="js/static-fallback.js?v=20261127r3"></script>
+  <script src="js/api.js?v=20261127r3"></script>
+  <script src="js/notifications.js?v=20261127r3"></script>
+  <script src="js/main.js?v=20261127r3"></script>
+  <script src="js/chatbot.js?v=20261127r3"></script>
+</body>
+</html>

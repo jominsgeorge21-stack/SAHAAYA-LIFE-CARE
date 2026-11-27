@@ -1,0 +1,131 @@
+/* ==========================================================================
+   SAHAAYA — Global Responsive & Print Rules
+   Stylesheet: css/responsive.css
+   Shared across homepage, auth, booking, reports, and role dashboards.
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .container {
+    padding-inline: 1.35rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .panel-card,
+  .booking-panel-card,
+  .auth-panel {
+    padding: 1.25rem;
+  }
+
+  .panel-header {
+    align-items: flex-start;
+  }
+
+  .filter-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .booking-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .booking-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand-sub,
+  .sidebar-brand-sub {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 1.1rem;
+  }
+
+  .dashboard-topbar {
+    padding-inline: 0.85rem;
+  }
+
+  .topbar-right {
+    gap: 0.45rem;
+  }
+
+  .kpi-value {
+    font-size: 1.65rem;
+  }
+
+  .btn {
+    padding: 0.78rem 1.15rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-sm {
+    padding: 0.48rem 0.78rem;
+    font-size: 0.78rem;
+  }
+
+  .sahaaya-chatbot-root {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  body:not(.dashboard-body) .sahaaya-chatbot-root {
+    right: auto;
+    left: 0.75rem;
+  }
+
+  .chatbot-fab {
+    padding: 0.6rem 0.92rem;
+    font-size: 0.82rem;
+  }
+
+  .chatbot-window {
+    width: calc(100vw - 1.5rem);
+    max-height: min(460px, calc(100vh - 9.5rem));
+  }
+}
+
+/* Clean Report Printing */
+@media print {
+  .site-header,
+  .sidebar,
+  .sidebar-overlay,
+  .dashboard-topbar,
+  .filter-toolbar,
+  .toast,
+  .back-to-top,
+  .sahaaya-chatbot-root,
+  .auth-mini-footer,
+  .btn,
+  .session-banner {
+    display: none !important;
+  }
+
+  .dashboard-main {
+    margin-left: 0 !important;
+  }
+
+  .dashboard-body,
+  .auth-page {
+    background-color: #ffffff !important;
+  }
+
+  .panel-card,
+  .kpi-card,
+  .report-metric {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}

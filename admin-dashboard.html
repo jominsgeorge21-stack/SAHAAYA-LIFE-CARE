@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="SAHAAYA Admin Dashboard — Manage customers, approve assistants, oversee bookings, reports, feedback, and activity."
+  />
+  <title>Admin Dashboard — SAHAAYA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127r3" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261127r3" />
+  <link rel="stylesheet" href="css/responsive.css?v=20261127r3" />
+</head>
+<body class="dashboard-body" data-dashboard-role="admin">
+  <div class="dashboard-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ========================
+         Left Navy Admin Sidebar
+         ======================== -->
+    <aside class="sidebar" id="dashboardSidebar" aria-label="Administrator Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand" aria-label="SAHAAYA Homepage">
+          <span class="sidebar-logo-wrap">
+            <img src="images/logo.png" alt="SAHAAYA logo" width="32" height="32" />
+          </span>
+          <span>
+            <span class="sidebar-brand-title">SAHAAYA</span>
+            <span class="sidebar-brand-sub">Admin Console</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="sidebar-close"
+          id="sidebarClose"
+          aria-label="Close navigation sidebar"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-group-label">Overview</span>
+        <button
+          type="button"
+          class="sidebar-link active"
+          data-view="overview"
+          aria-current="page"
+        >
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </span>
+        </button>
+
+        <span class="sidebar-group-label">User Management</span>
+        <button type="button" class="sidebar-link" data-view="customers">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+            </svg>
+            <span>Manage Customers</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="assistants">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <polyline points="17 11 19 13 23 9"></polyline>
+            </svg>
+            <span>Manage Assistants</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="approve-assistants">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span>Approve Assistants</span>
+          </span>
+          <span class="sidebar-badge is-zero" id="sidebarPendingAstBadge">0</span>
+        </button>
+
+        <span class="sidebar-group-label">Operations</span>
+        <button type="button" class="sidebar-link" data-view="bookings">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Manage Bookings</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="reports">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Manage Reports</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="feedback">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Feedback</span>
+          </span>
+        </button>
+
+        <span class="sidebar-group-label">System</span>
+        <button type="button" class="sidebar-link" data-view="notifications">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span>Notifications</span>
+          </span>
+          <span class="sidebar-badge is-zero" id="sidebarNotifBadge">0</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="activity">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span>Activity</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="settings">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link sidebar-logout" id="logoutBtn">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ========================
+         Main Workspace
+         ======================== -->
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Open navigation sidebar"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <h1 id="topbarTitle">Admin Dashboard</h1>
+            <p id="topbarSubtitle">Platform-wide overview of customers, assistants, bookings, and pending approvals.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            data-go-view="approve-assistants"
+          >
+            <span>Approvals</span>
+          </button>
+
+          <button
+            type="button"
+            class="topbar-icon-btn"
+            id="topbarNotifBtn"
+            aria-label="View notifications"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="topbar-dot is-hidden" id="topbarNotifBadge">0</span>
+          </button>
+
+          <div class="user-chip">
+            <div class="user-avatar" id="topbarUserAvatar">PA</div>
+            <div class="user-meta">
+              <strong id="topbarUserName">Platform Administrator</strong>
+              <span id="topbarUserRole">Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Admin Access Condition Gate -->
+        <section class="panel-card is-hidden" id="adminAccessGate" aria-label="Administrator Access Required">
+          <div class="empty-state" style="border-style: solid; border-color: var(--sky-200); background-color: var(--dash-sky-pale);">
+            <div class="empty-state-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <rect x="9" y="10" width="6" height="5" rx="1"></rect>
+              </svg>
+            </div>
+            <h3>Administrator Access Required</h3>
+            <p id="adminAccessGateMsg">
+              Only an authenticated Administrator session is permitted to access the SAHAAYA Admin Console.
+              Public registration cannot create Admin accounts.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem;">
+              <a href="login.html?role=admin" class="btn btn-primary btn-sm">Sign In as Admin</a>
+              <a href="index.html" class="btn btn-outline-navy btn-sm">Return to Homepage</a>
+              <a href="customer-dashboard.html" class="btn btn-outline-navy btn-sm is-hidden" id="adminWrongRoleLink">Go to My Dashboard</a>
+            </div>
+          </div>
+        </section>
+
+        <div id="adminWorkspace">
+        <div class="session-banner is-hidden" id="sessionBanner">
+          <div class="session-banner-text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span id="sessionBannerMsg"></span>
+          </div>
+          <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+        </div>
+
+        <!-- =========================
+             VIEW 1: Dashboard Overview (6 KPI Cards)
+             ========================= -->
+        <section class="dash-view active" id="view-overview" aria-label="Admin Dashboard Overview">
+          <div class="kpi-grid six-cols">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Customers</span>
+                <span class="kpi-icon navy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="admStatCustomers">0</div>
+              <p class="kpi-sub">Registered customer accounts</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Assistants</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <polyline points="17 11 19 13 23 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="admStatAssistants">0</div>
+              <p class="kpi-sub">Registered personal assistants</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Bookings</span>
+                <span class="kpi-icon navy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="admStatBookings">0</div>
+              <p class="kpi-sub">All bookings across SAHAAYA</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Pending Bookings</span>
+                <span class="kpi-icon amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="admStatPending">0</div>
+              <p class="kpi-sub">Awaiting assistant response</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Confirmed Bookings</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="admStatConfirmed">0</div>
+              <p class="kpi-sub">Active confirmed bookings</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Completed Bookings</span>
+                <span class="kpi-icon emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="admStatCompleted">0</div>
+              <p class="kpi-sub">Finished assistance tasks</p>
+            </article>
+          </div>
+
+          <div class="overview-split">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Pending Assistant Approvals</h2>
+                  <p class="panel-subtitle">Approve or reject newly registered personal assistants.</p>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline-navy btn-sm"
+                  data-go-view="approve-assistants"
+                >
+                  Open Queue
+                </button>
+              </div>
+              <div id="admOvApprovalsList"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Admin Notifications</h2>
+                  <p class="panel-subtitle">Recent system &amp; registration alerts.</p>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline-navy btn-sm"
+                  id="admOvMarkAllReadBtn"
+                >
+                  Mark All Read
+                </button>
+              </div>
+              <div id="admOvNotifsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 2: Manage Customers
+             ========================= -->
+        <section class="dash-view" id="view-customers" aria-label="Manage Customers">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Customer Directory</h2>
+                <p class="panel-subtitle">Search, filter by location, inspect profiles, or remove customer accounts.</p>
+              </div>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="admCustomerSearch"
+                  placeholder="Search customers by name, email, phone, or location..."
+                  aria-label="Search customers"
+                />
+              </div>
+
+              <select id="admCustomerLocFilter" class="filter-select" aria-label="Filter customers by location">
+                <option value="">All Locations</option>
+              </select>
+            </div>
+
+            <div id="admCustomersTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 3: Manage Assistants
+             ========================= -->
+        <section class="dash-view" id="view-assistants" aria-label="Manage Assistants">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Personal Assistants Directory</h2>
+                <p class="panel-subtitle">Search assistants and manage verification status across all offered services.</p>
+              </div>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="admAssistantSearch"
+                  placeholder="Search assistants by name, email, location, or service..."
+                  aria-label="Search assistants"
+                />
+              </div>
+
+              <select id="admAssistantApprovalFilter" class="filter-select" aria-label="Filter by approval status">
+                <option value="">All Approval Statuses</option>
+                <option value="Pending">Pending Approval</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+
+              <select id="admAssistantServiceFilter" class="filter-select" aria-label="Filter by service">
+                <option value="">All Services</option>
+                <option value="Daily Errands & Shopping">Daily Errands &amp; Shopping</option>
+                <option value="Elder & Companion Care">Elder &amp; Companion Care</option>
+                <option value="Appointment & Travel Escort">Appointment &amp; Travel Escort</option>
+                <option value="Scheduling & Admin Support">Scheduling &amp; Admin Support</option>
+                <option value="Home Organization & Setup">Home Organization &amp; Setup</option>
+                <option value="Event & Hospitality Help">Event &amp; Hospitality Help</option>
+              </select>
+            </div>
+
+            <div id="admAssistantsTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 4: Approve Assistants
+             ========================= -->
+        <section class="dash-view" id="view-approve-assistants" aria-label="Approve Assistants">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Assistant Verification Queue</h2>
+                <p class="panel-subtitle">Approve qualified applicants or reject incomplete/unverified profiles.</p>
+              </div>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="admApproveSearch"
+                  placeholder="Search pending assistant applications..."
+                  aria-label="Search pending assistant applications"
+                />
+              </div>
+            </div>
+
+            <div id="admApproveGrid"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 5: Manage Bookings
+             ========================= -->
+        <section class="dash-view" id="view-bookings" aria-label="Manage Bookings">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">All Platform Bookings</h2>
+                <p class="panel-subtitle">Search bookings, filter by status or service, and update booking status.</p>
+              </div>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="admBookingSearch"
+                  placeholder="Search by Booking ID, customer, assistant, or location..."
+                  aria-label="Search bookings"
+                />
+              </div>
+
+              <select id="admBookingStatusFilter" class="filter-select" aria-label="Filter by booking status">
+                <option value="">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Completed">Completed</option>
+              </select>
+
+              <select id="admBookingServiceFilter" class="filter-select" aria-label="Filter bookings by service">
+                <option value="">All Services</option>
+                <option value="Daily Errands & Shopping">Daily Errands &amp; Shopping</option>
+                <option value="Elder & Companion Care">Elder &amp; Companion Care</option>
+                <option value="Appointment & Travel Escort">Appointment &amp; Travel Escort</option>
+                <option value="Scheduling & Admin Support">Scheduling &amp; Admin Support</option>
+                <option value="Home Organization & Setup">Home Organization &amp; Setup</option>
+                <option value="Event & Hospitality Help">Event &amp; Hospitality Help</option>
+              </select>
+            </div>
+
+            <div id="admBookingsTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 6: Manage Reports
+             ========================= -->
+        <section class="dash-view" id="view-reports" aria-label="Manage Reports">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Platform Reports &amp; Exports</h2>
+                <p class="panel-subtitle">Export CSV summaries for bookings, customers, or assistants from real data.</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+                <select id="admReportScopeSelect" class="filter-select" style="min-width:170px;" aria-label="Select report dataset">
+                  <option value="bookings">Bookings Report</option>
+                  <option value="customers">Customers Report</option>
+                  <option value="assistants">Assistants Report</option>
+                </select>
+                <a href="reports.html" class="btn btn-outline-navy btn-sm">
+                  Full Reports Page
+                </a>
+                <button type="button" class="btn btn-outline-navy btn-sm" id="admPrintReportBtn">
+                  Print View
+                </button>
+                <button type="button" class="btn btn-outline-navy btn-sm" id="admExportReportBtn">
+                  Export CSV
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="admExportPdfBtn">
+                  Download PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="report-summary-grid">
+              <div class="report-metric">
+                <strong id="admRepCustomers">0</strong>
+                <span>Customers</span>
+              </div>
+              <div class="report-metric">
+                <strong id="admRepAssistants">0</strong>
+                <span>Assistants</span>
+              </div>
+              <div class="report-metric">
+                <strong id="admRepApproved">0</strong>
+                <span>Approved</span>
+              </div>
+              <div class="report-metric">
+                <strong id="admRepBookings">0</strong>
+                <span>Total Bookings</span>
+              </div>
+              <div class="report-metric">
+                <strong id="admRepCompleted">0</strong>
+                <span>Completed</span>
+              </div>
+            </div>
+
+            <h3 class="panel-title" style="font-size:0.98rem; margin-bottom:0.9rem;">
+              Platform Booking Distribution by Service
+            </h3>
+            <div id="admReportServiceBreakdown"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 7: Feedback
+             ========================= -->
+        <section class="dash-view" id="view-feedback" aria-label="Feedback Management">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Customer Feedback &amp; Inquiries</h2>
+                <p class="panel-subtitle">Review, track, and resolve feedback submitted through SAHAAYA.</p>
+              </div>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="admFeedbackSearch"
+                  placeholder="Search feedback by sender, topic, or message..."
+                  aria-label="Search feedback"
+                />
+              </div>
+
+              <select id="admFeedbackStatusFilter" class="filter-select" aria-label="Filter feedback by status">
+                <option value="">All Statuses</option>
+                <option value="Open">Open</option>
+                <option value="Reviewed">Reviewed</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+
+            <div id="admFeedbackTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 8: Notifications
+             ========================= -->
+        <section class="dash-view" id="view-notifications" aria-label="Admin Notifications">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">System Notifications</h2>
+                <p class="panel-subtitle">Alerts for new registrations, bookings, approvals, and feedback.</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+                <select id="notifFilterSelect" class="filter-select" style="min-width:140px;" aria-label="Filter notifications">
+                  <option value="all">All Alerts</option>
+                  <option value="unread">Unread Only</option>
+                </select>
+                <button type="button" class="btn btn-outline-navy btn-sm" id="admMarkAllNotifsReadBtn">
+                  Mark All Read
+                </button>
+                <button type="button" class="btn btn-outline-navy btn-sm" id="admClearNotifsBtn">
+                  Clear All
+                </button>
+              </div>
+            </div>
+            <div id="admFullNotifsList"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 9: Activity
+             ========================= -->
+        <section class="dash-view" id="view-activity" aria-label="Platform Activity Log">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Platform Activity Audit Log</h2>
+                <p class="panel-subtitle">Real-time record of account, approval, booking, and feedback events.</p>
+              </div>
+              <button type="button" class="btn btn-outline-navy btn-sm" id="admClearActivityBtn">
+                Clear Log
+              </button>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="admActivitySearch"
+                  placeholder="Search activity log by actor, action, or details..."
+                  aria-label="Search activity log"
+                />
+              </div>
+
+              <select id="admActivityCategoryFilter" class="filter-select" aria-label="Filter activity by category">
+                <option value="">All Categories</option>
+                <option value="Users">Users</option>
+                <option value="Approvals">Approvals</option>
+                <option value="Bookings">Bookings</option>
+                <option value="Feedback">Feedback</option>
+                <option value="System">System</option>
+              </select>
+            </div>
+
+            <div id="admActivityList"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 10: Settings
+             ========================= -->
+        <section class="dash-view" id="view-settings" aria-label="Admin Platform Settings">
+          <div class="panel-card" style="max-width: 760px;">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Platform Governance Settings</h2>
+                <p class="panel-subtitle">Configure assistant verification visibility, notifications, and audit logging.</p>
+              </div>
+            </div>
+
+            <form id="admSettingsForm" class="auth-form">
+              <div class="settings-toggle-row">
+                <div>
+                  <h4>Require Admin Approval Before Listing Assistants</h4>
+                  <p>When enabled, only Admin-approved assistants appear in Customer searches.</p>
+                </div>
+                <input type="checkbox" id="admPrefRequireApproval" class="switch-input" />
+              </div>
+
+              <div class="settings-toggle-row">
+                <div>
+                  <h4>Record Platform Activity Audit Log</h4>
+                  <p>Log registration, approval, booking status, and feedback actions.</p>
+                </div>
+                <input type="checkbox" id="admPrefActivityLog" class="switch-input" checked />
+              </div>
+
+              <div class="settings-toggle-row">
+                <div>
+                  <h4>Admin System Notifications</h4>
+                  <p>Notify admin when new users register, bookings arrive, or feedback is posted.</p>
+                </div>
+                <input type="checkbox" id="admPrefNotifications" class="switch-input" checked />
+              </div>
+
+              <button type="submit" class="btn btn-primary">Save Platform Settings</button>
+            </form>
+
+            <div class="danger-zone">
+              <div>
+                <h4>Clear Notifications &amp; Activity Log</h4>
+                <p>Clears the Admin notification inbox and platform audit log while keeping users, bookings, and feedback intact in SQLite.</p>
+              </div>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="admResetPlatformDataBtn">
+                Clear Admin Logs
+              </button>
+            </div>
+          </div>
+        </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================
+       Admin Details Inspection Modal
+       ======================== -->
+  <div
+    class="modal-backdrop"
+    id="adminDetailModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminDetailTitle"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="adminDetailTitle">Record Details</h2>
+          <p class="modal-subtitle">Read-only inspection view from platform records.</p>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          data-close-modal
+          aria-label="Close details dialog"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="adminDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="dashToast" role="status" aria-live="polite"></div>
+
+  <script src="js/static-fallback.js?v=20261127r3"></script>
+  <script src="js/api.js?v=20261127r3"></script>
+  <script src="js/notifications.js?v=20261127r3"></script>
+  <script src="js/booking.js?v=20261127r3"></script>
+  <script src="js/dashboard.js?v=20261127r3"></script>
+</body>
+</html>

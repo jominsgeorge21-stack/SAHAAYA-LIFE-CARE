@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="SAHAAYA Customer Dashboard — Book personal assistants, track booking status, and manage notifications."
+  />
+  <title>Customer Dashboard — SAHAAYA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127r3" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261127r3" />
+  <link rel="stylesheet" href="css/responsive.css?v=20261127r3" />
+</head>
+<body class="dashboard-body" data-dashboard-role="customer">
+  <div class="dashboard-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ========================
+         Left Navy Sidebar
+         ======================== -->
+    <aside class="sidebar" id="dashboardSidebar" aria-label="Customer Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand" aria-label="SAHAAYA Homepage">
+          <span class="sidebar-logo-wrap">
+            <img src="images/logo.png" alt="SAHAAYA logo" width="32" height="32" />
+          </span>
+          <span>
+            <span class="sidebar-brand-title">SAHAAYA</span>
+            <span class="sidebar-brand-sub">Customer Portal</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="sidebar-close"
+          id="sidebarClose"
+          aria-label="Close navigation sidebar"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-group-label">Overview</span>
+        <button
+          type="button"
+          class="sidebar-link active"
+          data-view="overview"
+          aria-current="page"
+        >
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="book-assistant">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <line x1="12" y1="14" x2="12" y2="18"></line>
+              <line x1="10" y1="16" x2="14" y2="16"></line>
+            </svg>
+            <span>Book Assistant</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="assistants">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Available Assistants</span>
+          </span>
+        </button>
+
+        <span class="sidebar-group-label">Bookings &amp; Activity</span>
+        <button type="button" class="sidebar-link" data-view="my-bookings">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>My Bookings</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="booking-history">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Booking History</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="notifications">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span>Notifications</span>
+          </span>
+          <span class="sidebar-badge is-zero" id="sidebarNotifBadge">0</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="reports">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Reports</span>
+          </span>
+        </button>
+
+        <span class="sidebar-group-label">Account</span>
+        <button type="button" class="sidebar-link" data-view="profile">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+          </span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-view="settings">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link sidebar-logout" id="logoutBtn">
+          <span class="sidebar-link-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ========================
+         Main Workspace
+         ======================== -->
+    <div class="dashboard-main">
+      <!-- Sticky Topbar -->
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Open navigation sidebar"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <h1 id="topbarTitle">Customer Dashboard</h1>
+            <p id="topbarSubtitle">Overview of your bookings, available assistants, and updates.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            id="quickBookBtn"
+            data-go-view="book-assistant"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Book Now</span>
+          </button>
+
+          <button
+            type="button"
+            class="topbar-icon-btn"
+            id="topbarNotifBtn"
+            aria-label="View notifications"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="topbar-dot is-hidden" id="topbarNotifBadge">0</span>
+          </button>
+
+          <div class="user-chip">
+            <div class="user-avatar" id="topbarUserAvatar">C</div>
+            <div class="user-meta">
+              <strong id="topbarUserName">Customer Account</strong>
+              <span id="topbarUserRole">Customer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Session Notice Banner (shown when visiting without customer login) -->
+        <div class="session-banner is-hidden" id="sessionBanner">
+          <div class="session-banner-text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span id="sessionBannerMsg"></span>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <a href="login.html" class="btn btn-outline-navy btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+          </div>
+        </div>
+
+        <!-- =========================
+             VIEW 1: Dashboard Overview
+             ========================= -->
+        <section class="dash-view active" id="view-overview" aria-label="Dashboard Overview">
+          <!-- 4 KPI Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Bookings</span>
+                <span class="kpi-icon navy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="statTotalBookings">0</div>
+              <p class="kpi-sub">All booking requests submitted</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Pending Bookings</span>
+                <span class="kpi-icon amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="statPendingBookings">0</div>
+              <p class="kpi-sub">Awaiting assistant confirmation</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Confirmed Bookings</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="statConfirmedBookings">0</div>
+              <p class="kpi-sub">Scheduled and confirmed</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Completed Bookings</span>
+                <span class="kpi-icon emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="statCompletedBookings">0</div>
+              <p class="kpi-sub">Successfully completed tasks</p>
+            </article>
+          </div>
+
+          <!-- Search & Filter Assistants + Assistant Profile Cards -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Find Available Personal Assistants</h2>
+                <p class="panel-subtitle">
+                  Search by name, city, or skill and filter by service category.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline-navy btn-sm"
+                data-go-view="assistants"
+              >
+                Open Full Directory
+              </button>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="overviewAssistantSearch"
+                  placeholder="Search assistants by name, location, or skill..."
+                  aria-label="Search assistants"
+                />
+              </div>
+
+              <select
+                id="overviewServiceFilter"
+                class="filter-select"
+                aria-label="Filter assistants by service"
+              >
+                <option value="">All Services</option>
+                <option value="Daily Errands & Shopping">Daily Errands &amp; Shopping</option>
+                <option value="Elder & Companion Care">Elder &amp; Companion Care</option>
+                <option value="Appointment & Travel Escort">Appointment &amp; Travel Escort</option>
+                <option value="Scheduling & Admin Support">Scheduling &amp; Admin Support</option>
+                <option value="Home Organization & Setup">Home Organization &amp; Setup</option>
+                <option value="Event & Hospitality Help">Event &amp; Hospitality Help</option>
+              </select>
+            </div>
+
+            <div id="overviewAssistantsGrid"></div>
+          </div>
+
+          <!-- Confirmed/Accepted Booking Contact Card (Shown only after acceptance) -->
+          <div id="ovAcceptedConfirmation" class="is-hidden"></div>
+
+          <!-- Booking Status + Notifications Split -->
+          <div class="overview-split">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Booking Status</h2>
+                  <p class="panel-subtitle">Recent requests and live status updates.</p>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline-navy btn-sm"
+                  data-go-view="my-bookings"
+                >
+                  View All
+                </button>
+              </div>
+              <div id="overviewBookingsList"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Notifications Panel</h2>
+                  <p class="panel-subtitle">Recent alerts for your account.</p>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline-navy btn-sm"
+                  id="overviewMarkAllReadBtn"
+                >
+                  Mark All Read
+                </button>
+              </div>
+              <div id="overviewNotificationsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 2: Book Assistant
+             ========================= -->
+        <section class="dash-view" id="view-book-assistant" aria-label="Book an Assistant">
+          <div class="panel-card" style="max-width: 780px;">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Schedule a Personal Assistant</h2>
+                <p class="panel-subtitle">
+                  Provide your service details below. New requests begin in Pending status.
+                </p>
+              </div>
+            </div>
+
+            <form id="customerBookingForm" class="auth-form" novalidate>
+              <div class="form-feedback" role="status" aria-live="polite"></div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bookService">Service Category</label>
+                  <select id="bookService" class="input-rounded" required>
+                    <option value="Daily Errands & Shopping">Daily Errands &amp; Shopping</option>
+                    <option value="Elder & Companion Care">Elder &amp; Companion Care</option>
+                    <option value="Appointment & Travel Escort">Appointment &amp; Travel Escort</option>
+                    <option value="Scheduling & Admin Support">Scheduling &amp; Admin Support</option>
+                    <option value="Home Organization & Setup">Home Organization &amp; Setup</option>
+                    <option value="Event & Hospitality Help">Event &amp; Hospitality Help</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookAssistantSelect">Preferred Assistant</label>
+                  <select id="bookAssistantSelect" class="input-rounded">
+                    <option value="">Next Available Verified Assistant</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bookDate">Preferred Date</label>
+                  <input type="date" id="bookDate" class="input-rounded" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="bookTime">Time Window</label>
+                  <select id="bookTime" class="input-rounded" required>
+                    <option value="Morning (8 AM – 12 PM)">Morning (8 AM – 12 PM)</option>
+                    <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+                    <option value="Evening (4 PM – 8 PM)">Evening (4 PM – 8 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bookDuration">Estimated Duration</label>
+                  <select id="bookDuration" class="input-rounded" required>
+                    <option value="1 Hour">1 Hour</option>
+                    <option value="2 Hours" selected>2 Hours</option>
+                    <option value="3 Hours">3 Hours</option>
+                    <option value="Half Day (4 Hours)">Half Day (4 Hours)</option>
+                    <option value="Full Day (8 Hours)">Full Day (8 Hours)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookLocation">Service Location</label>
+                  <input
+                    type="text"
+                    id="bookLocation"
+                    class="input-rounded"
+                    placeholder="Neighborhood, street, or landmark"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="bookNotes">Task Instructions</label>
+                <textarea
+                  id="bookNotes"
+                  class="input-rounded"
+                  rows="4"
+                  placeholder="Describe the errands, appointment escort details, or care notes..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Submit Booking Request
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 3: Available Assistants
+             ========================= -->
+        <section class="dash-view" id="view-assistants" aria-label="Available Assistants">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Registered Personal Assistants</h2>
+                <p class="panel-subtitle" id="assistantResultCount">0 registered assistants</p>
+              </div>
+              <a href="register.html?role=assistant" class="btn btn-outline-navy btn-sm">
+                Register New Assistant
+              </a>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="assistantSearchInput"
+                  placeholder="Search by assistant name, city, or service..."
+                  aria-label="Search registered assistants"
+                />
+              </div>
+
+              <select
+                id="assistantServiceFilter"
+                class="filter-select"
+                aria-label="Filter directory by service"
+              >
+                <option value="">All Services</option>
+                <option value="Daily Errands & Shopping">Daily Errands &amp; Shopping</option>
+                <option value="Elder & Companion Care">Elder &amp; Companion Care</option>
+                <option value="Appointment & Travel Escort">Appointment &amp; Travel Escort</option>
+                <option value="Scheduling & Admin Support">Scheduling &amp; Admin Support</option>
+                <option value="Home Organization & Setup">Home Organization &amp; Setup</option>
+                <option value="Event & Hospitality Help">Event &amp; Hospitality Help</option>
+              </select>
+            </div>
+
+            <div id="assistantCatalogGrid"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 4: My Bookings
+             ========================= -->
+        <section class="dash-view" id="view-my-bookings" aria-label="My Active Bookings">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">My Active Bookings</h2>
+                <p class="panel-subtitle">
+                  Pending and confirmed requests. Pending requests can be cancelled at any time.
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-go-view="book-assistant">
+                + New Booking
+              </button>
+            </div>
+            <div id="myBookingsList"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 5: Booking History
+             ========================= -->
+        <section class="dash-view" id="view-booking-history" aria-label="Booking History">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Past Booking History</h2>
+                <p class="panel-subtitle">Completed and cancelled assistance requests.</p>
+              </div>
+              <select
+                id="historyStatusFilter"
+                class="filter-select"
+                style="min-width: 170px;"
+                aria-label="Filter booking history"
+              >
+                <option value="all">All Past Statuses</option>
+                <option value="Completed">Completed Only</option>
+                <option value="Cancelled">Cancelled Only</option>
+                <option value="Rejected">Rejected Only</option>
+              </select>
+            </div>
+            <div id="bookingHistoryList"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 6: Notifications
+             ========================= -->
+        <section class="dash-view" id="view-notifications" aria-label="Notifications">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">All Notifications</h2>
+                <p class="panel-subtitle">Real-time activity alerts for your booking requests.</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+                <select
+                  id="notifFilterSelect"
+                  class="filter-select"
+                  style="min-width: 140px;"
+                  aria-label="Filter notifications"
+                >
+                  <option value="all">All Alerts</option>
+                  <option value="unread">Unread Only</option>
+                </select>
+                <button type="button" class="btn btn-outline-navy btn-sm" id="markAllNotifsReadBtn">
+                  Mark All Read
+                </button>
+                <button type="button" class="btn btn-outline-navy btn-sm" id="clearNotifsBtn">
+                  Clear All
+                </button>
+              </div>
+            </div>
+            <div id="fullNotificationsList"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 7: Reports
+             ========================= -->
+        <section class="dash-view" id="view-reports" aria-label="Booking Reports">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Customer Activity Report</h2>
+                <p class="panel-subtitle">Live counts generated strictly from your recorded bookings.</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+                <a href="reports.html" class="btn btn-outline-navy btn-sm">
+                  Open Reports Page
+                </a>
+                <button type="button" class="btn btn-outline-navy btn-sm" id="printReportBtn">
+                  Print View
+                </button>
+                <button type="button" class="btn btn-outline-navy btn-sm" id="exportReportBtn">
+                  Export CSV
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="exportPdfBtn">
+                  Download PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="report-summary-grid">
+              <div class="report-metric">
+                <strong id="reportTotalCount">0</strong>
+                <span>Total</span>
+              </div>
+              <div class="report-metric">
+                <strong id="reportPendingCount">0</strong>
+                <span>Pending</span>
+              </div>
+              <div class="report-metric">
+                <strong id="reportConfirmedCount">0</strong>
+                <span>Confirmed</span>
+              </div>
+              <div class="report-metric">
+                <strong id="reportCompletedCount">0</strong>
+                <span>Completed</span>
+              </div>
+              <div class="report-metric">
+                <strong id="reportCancelledCount">0</strong>
+                <span>Cancelled</span>
+              </div>
+            </div>
+
+            <h3 class="panel-title" style="font-size:0.98rem; margin-bottom:0.9rem;">
+              Requests by Service Category
+            </h3>
+            <div id="reportServiceBreakdown"></div>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 8: Profile
+             ========================= -->
+        <section class="dash-view" id="view-profile" aria-label="Customer Profile">
+          <div class="panel-card" style="max-width: 720px;">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Customer Profile</h2>
+                <p class="panel-subtitle">Manage your personal contact information and location.</p>
+              </div>
+            </div>
+
+            <div class="auth-security-note" id="profAuthNotice">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>
+                You are not currently signed in. <a href="login.html" style="text-decoration:underline; font-weight:700;">Sign in</a> or
+                <a href="register.html" style="text-decoration:underline; font-weight:700;">register</a> to load and save your customer profile.
+              </span>
+            </div>
+
+            <form id="profileForm" class="auth-form" novalidate>
+              <div class="form-feedback" role="status" aria-live="polite"></div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="profName">Full Name</label>
+                  <input type="text" id="profName" class="input-rounded" placeholder="Your full name" />
+                </div>
+                <div class="form-group">
+                  <label for="profEmail">Email Address</label>
+                  <input type="email" id="profEmail" class="input-rounded" placeholder="Your email" readonly />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="profPhone">Phone Number</label>
+                  <input type="tel" id="profPhone" class="input-rounded" placeholder="Your phone number" />
+                </div>
+                <div class="form-group">
+                  <label for="profLocation">Location</label>
+                  <input type="text" id="profLocation" class="input-rounded" placeholder="City / Neighborhood" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- =========================
+             VIEW 9: Settings
+             ========================= -->
+        <section class="dash-view" id="view-settings" aria-label="Account Settings">
+          <div class="panel-card" style="max-width: 720px;">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Dashboard Preferences</h2>
+                <p class="panel-subtitle">Control notification behavior and default booking category.</p>
+              </div>
+            </div>
+
+            <form id="settingsForm" class="auth-form">
+              <div class="settings-toggle-row">
+                <div>
+                  <h4>Booking Status Notifications</h4>
+                  <p>Receive alerts when a booking is submitted, confirmed, or updated.</p>
+                </div>
+                <input type="checkbox" id="prefBookingNotifs" class="switch-input" checked />
+              </div>
+
+              <div class="settings-toggle-row">
+                <div>
+                  <h4>Schedule Reminders</h4>
+                  <p>Highlight upcoming scheduled assistance requests inside your panel.</p>
+                </div>
+                <input type="checkbox" id="prefReminderNotifs" class="switch-input" checked />
+              </div>
+
+              <div class="form-group">
+                <label for="prefDefaultService">Default Service Category</label>
+                <select id="prefDefaultService" class="input-rounded">
+                  <option value="Daily Errands & Shopping">Daily Errands &amp; Shopping</option>
+                  <option value="Elder & Companion Care">Elder &amp; Companion Care</option>
+                  <option value="Appointment & Travel Escort">Appointment &amp; Travel Escort</option>
+                  <option value="Scheduling & Admin Support">Scheduling &amp; Admin Support</option>
+                  <option value="Home Organization & Setup">Home Organization &amp; Setup</option>
+                  <option value="Event & Hospitality Help">Event &amp; Hospitality Help</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Save Preferences</button>
+            </form>
+
+            <div class="danger-zone">
+              <div>
+                <h4>Clear Notification History</h4>
+                <p>Clears your notification inbox while keeping your saved bookings intact in SAHAAYA.</p>
+              </div>
+              <button type="button" class="btn btn-outline-navy btn-sm" id="clearLocalDataBtn">
+                Clear Notifications
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================
+       Quick Book Assistant Modal
+       ======================== -->
+  <div
+    class="modal-backdrop"
+    id="quickBookingModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quickBookModalTitle"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="quickBookModalTitle">Book Personal Assistant</h2>
+          <p class="modal-subtitle" id="modalAssistantSummary">
+            Confirm task details to submit your booking request.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          data-close-modal
+          aria-label="Close booking dialog"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="modalBookingForm" class="auth-form" novalidate>
+          <div class="form-feedback" role="status" aria-live="polite"></div>
+          <input type="hidden" id="modalAssistantId" value="" />
+
+          <div class="form-group">
+            <label for="modalBookService">Service Category</label>
+            <select id="modalBookService" class="input-rounded" required>
+              <option value="Daily Errands & Shopping">Daily Errands &amp; Shopping</option>
+              <option value="Elder & Companion Care">Elder &amp; Companion Care</option>
+              <option value="Appointment & Travel Escort">Appointment &amp; Travel Escort</option>
+              <option value="Scheduling & Admin Support">Scheduling &amp; Admin Support</option>
+              <option value="Home Organization & Setup">Home Organization &amp; Setup</option>
+              <option value="Event & Hospitality Help">Event &amp; Hospitality Help</option>
+            </select>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="modalBookDate">Preferred Date</label>
+              <input type="date" id="modalBookDate" class="input-rounded" required />
+            </div>
+            <div class="form-group">
+              <label for="modalBookTime">Time Window</label>
+              <select id="modalBookTime" class="input-rounded" required>
+                <option value="Morning (8 AM – 12 PM)">Morning (8 AM – 12 PM)</option>
+                <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+                <option value="Evening (4 PM – 8 PM)">Evening (4 PM – 8 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="modalBookDuration">Duration</label>
+              <select id="modalBookDuration" class="input-rounded" required>
+                <option value="1 Hour">1 Hour</option>
+                <option value="2 Hours" selected>2 Hours</option>
+                <option value="3 Hours">3 Hours</option>
+                <option value="Half Day (4 Hours)">Half Day (4 Hours)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="modalBookLocation">Location</label>
+              <input
+                type="text"
+                id="modalBookLocation"
+                class="input-rounded"
+                placeholder="City / Address area"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modalBookNotes">Task Notes (Optional)</label>
+            <textarea
+              id="modalBookNotes"
+              class="input-rounded"
+              rows="3"
+              placeholder="Any specific instructions..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit-btn">
+            Confirm Booking Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation & Contact Modal -->
+  <div
+    class="modal-backdrop"
+    id="bookingConfirmationModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bookingConfirmationTitle"
+  >
+    <div class="modal-dialog" style="max-width: 620px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="bookingConfirmationTitle">Booking Confirmed &amp; Assistant Contact</h2>
+          <p class="modal-subtitle">Contact details unlocked after booking acceptance.</p>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          data-close-modal
+          aria-label="Close confirmation dialog"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="bookingConfirmationBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="dashToast" role="status" aria-live="polite"></div>
+
+  <script src="js/static-fallback.js?v=20261127r3"></script>
+  <script src="js/api.js?v=20261127r3"></script>
+  <script src="js/notifications.js?v=20261127r3"></script>
+  <script src="js/booking.js?v=20261127r3"></script>
+  <script src="js/dashboard.js?v=20261127r3"></script>
+  <script src="js/chatbot.js?v=20261127r3"></script>
+</body>
+</html>

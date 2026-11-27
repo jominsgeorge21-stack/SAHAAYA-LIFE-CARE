@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Sign in to your SAHAAYA Customer, Personal Assistant, or Admin portal."
+  />
+  <title>Login — SAHAAYA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127r3" />
+  <link rel="stylesheet" href="css/responsive.css?v=20261127r3" />
+</head>
+<body class="auth-page">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="SAHAAYA Home">
+        <img
+          src="images/logo.png"
+          alt="SAHAAYA logo"
+          class="brand-logo"
+          width="42"
+          height="42"
+        />
+        <span class="brand-wordmark">
+          <span class="brand-name">SAHAAYA</span>
+          <span class="brand-sub">Touch of Care</span>
+        </span>
+      </a>
+
+      <div class="auth-header-links">
+        <a href="index.html" class="btn btn-outline-navy hide-mobile">Back to Home</a>
+        <a href="register.html" class="btn btn-nav-primary">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Auth Shell -->
+  <main class="auth-main">
+    <div class="container">
+      <section class="auth-shell" aria-label="SAHAAYA Login">
+        <!-- Left Navy Brand Panel -->
+        <aside class="auth-aside">
+          <div>
+            <span class="auth-aside-badge">Portal Access</span>
+            <h1 class="auth-aside-title">
+              Reliable Support, One Sign-In Away.
+            </h1>
+            <p class="auth-aside-desc">
+              Choose your role to access your dedicated SAHAAYA workspace with
+              structured scheduling, clear task visibility, and care-first support.
+            </p>
+
+            <div class="auth-highlights">
+              <div class="auth-highlight-item">
+                <div class="auth-highlight-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Customer Portal</h3>
+                  <p>Book everyday assistance, track status, and manage schedules.</p>
+                </div>
+              </div>
+
+              <div class="auth-highlight-item">
+                <div class="auth-highlight-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <polyline points="17 11 19 13 23 9"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Personal Assistant Portal</h3>
+                  <p>Review assigned tasks, confirm timings, and update completions.</p>
+                </div>
+              </div>
+
+              <div class="auth-highlight-item">
+                <div class="auth-highlight-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Admin Oversight</h3>
+                  <p>Verify assistant profiles, oversee bookings, and review reports.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-aside-footer">
+            <strong>"More Than Assistance, A Touch of Care."</strong>
+            Role-based access keeps customer, assistant, and administrative flows separate.
+          </div>
+        </aside>
+
+        <!-- Right Login Form Card -->
+        <div class="auth-panel">
+          <div class="auth-panel-header">
+            <h2 class="auth-panel-title">Sign In to SAHAAYA</h2>
+            <p class="auth-panel-sub">
+              Select your account role and enter your credentials below.
+            </p>
+          </div>
+
+          <form id="authLoginForm" class="auth-form" novalidate>
+            <div class="form-feedback" role="status" aria-live="polite"></div>
+
+            <input type="hidden" id="loginRole" name="role" value="customer" />
+            <div class="auth-role-tabs" role="group" aria-label="Select user role">
+              <button
+                type="button"
+                class="auth-role-tab active"
+                data-role="customer"
+                aria-pressed="true"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Customer</span>
+              </button>
+
+              <button
+                type="button"
+                class="auth-role-tab"
+                data-role="assistant"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="8.5" cy="7" r="4"></circle>
+                  <polyline points="17 11 19 13 23 9"></polyline>
+                </svg>
+                <span>Assistant</span>
+              </button>
+
+              <button
+                type="button"
+                class="auth-role-tab"
+                data-role="admin"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Admin</span>
+              </button>
+            </div>
+
+            <div class="auth-security-note is-hidden" id="adminLoginNotice">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>
+                Admin accounts are provisioned internally and cannot be created
+                through public registration.
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                class="input-rounded"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+              />
+              <span class="field-error" id="loginEmailError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="loginPassword">Password</label>
+                <span class="label-hint">Case-sensitive password</span>
+              </div>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  class="input-rounded"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-toggle-password="loginPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+              <span class="field-error" id="loginPasswordError" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit-btn">
+              <span id="loginSubmitText">Sign In as Customer</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+
+          <p class="auth-switch-footer">
+            New to SAHAAYA?
+            <a href="register.html">Create a Customer or Assistant account</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="auth-mini-footer">
+    <div class="container">
+      &copy; 2026 SAHAAYA Personal Assistant Booking Platform &bull;
+      <a href="index.html">Return to Homepage</a>
+    </div>
+  </footer>
+
+  <script src="js/static-fallback.js?v=20261127r3"></script>
+  <script src="js/api.js?v=20261127r3"></script>
+  <script src="js/notifications.js?v=20261127r3"></script>
+  <script src="js/auth.js?v=20261127r3"></script>
+  <script src="js/chatbot.js?v=20261127r3"></script>
+</body>
+</html>

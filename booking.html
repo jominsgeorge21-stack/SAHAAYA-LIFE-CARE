@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Book a trusted personal assistant on SAHAAYA with transparent scheduling, unique Booking IDs, and live status tracking."
+  />
+  <title>Book an Assistant — SAHAAYA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261127r3" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261127r3" />
+  <link rel="stylesheet" href="css/responsive.css?v=20261127r3" />
+</head>
+<body class="auth-page booking-page">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="SAHAAYA Home">
+        <img
+          src="images/logo.png"
+          alt="SAHAAYA logo"
+          class="brand-logo"
+          width="42"
+          height="42"
+        />
+        <span class="brand-wordmark">
+          <span class="brand-name">SAHAAYA</span>
+          <span class="brand-sub">Touch of Care</span>
+        </span>
+      </a>
+
+      <div class="auth-header-links">
+        <a href="index.html" class="btn btn-outline-navy hide-mobile">Home</a>
+        <a href="customer-dashboard.html" class="btn btn-outline-navy">Customer Portal</a>
+        <a href="login.html" class="btn btn-nav-primary">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Booking Section -->
+  <main class="booking-page-main">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 1.15rem;">
+        <span class="section-eyebrow">Personal Assistant Booking</span>
+        <h1 class="section-title">Book Reliable Assistance</h1>
+        <p class="section-subtitle">
+          Submit your booking details below to generate a unique Booking ID and
+          send your request directly to a personal assistant.
+        </p>
+      </div>
+
+      <div class="booking-layout">
+        <!-- Left: Booking Form -->
+        <section class="booking-panel-card" aria-label="Booking Request Form">
+          <div class="panel-header" style="margin-bottom: 1.15rem;">
+            <div>
+              <h2 class="panel-title">Booking Details</h2>
+              <p class="panel-subtitle">All fields are validated before submission.</p>
+            </div>
+          </div>
+
+          <div class="auth-security-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>
+              Privacy Protection: Assistant phone numbers are never exposed
+              before a booking is accepted.
+            </span>
+          </div>
+
+          <form id="bookingPageForm" class="auth-form" novalidate>
+            <div class="form-feedback" role="status" aria-live="polite"></div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bkCustomerName">Customer</label>
+                <input
+                  type="text"
+                  id="bkCustomerName"
+                  name="customer"
+                  class="input-rounded"
+                  placeholder="Enter customer full name"
+                  required
+                />
+                <span class="field-error" id="bkCustomerNameError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bkCustomerEmail">Customer Email (Optional)</label>
+                <input
+                  type="email"
+                  id="bkCustomerEmail"
+                  name="customerEmail"
+                  class="input-rounded"
+                  placeholder="For status notifications"
+                />
+                <span class="field-error" id="bkCustomerEmailError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bkAssistant">Assistant</label>
+                <select id="bkAssistant" name="assistant" class="input-rounded" required>
+                  <option value="">-- Select an assistant --</option>
+                  <option value="any">Open Request (Assign Next Available Assistant)</option>
+                </select>
+                <span class="field-error" id="bkAssistantError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bkService">Service Category</label>
+                <select id="bkService" name="serviceCategory" class="input-rounded" required>
+                  <option value="">-- Select a service --</option>
+                  <option value="Daily Errands & Shopping">Daily Errands &amp; Shopping</option>
+                  <option value="Elder & Companion Care">Elder &amp; Companion Care</option>
+                  <option value="Appointment & Travel Escort">Appointment &amp; Travel Escort</option>
+                  <option value="Scheduling & Admin Support">Scheduling &amp; Admin Support</option>
+                  <option value="Home Organization & Setup">Home Organization &amp; Setup</option>
+                  <option value="Event & Hospitality Help">Event &amp; Hospitality Help</option>
+                </select>
+                <span class="field-error" id="bkServiceError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bkDate">Date</label>
+                <input
+                  type="date"
+                  id="bkDate"
+                  name="date"
+                  class="input-rounded"
+                  required
+                />
+                <span class="field-error" id="bkDateError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bkTime">Time</label>
+                <input
+                  type="time"
+                  id="bkTime"
+                  name="time"
+                  class="input-rounded"
+                  required
+                />
+                <span class="field-error" id="bkTimeError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bkLocation">Location</label>
+              <input
+                type="text"
+                id="bkLocation"
+                name="location"
+                class="input-rounded"
+                placeholder="City, neighborhood, or service address area"
+                required
+              />
+              <span class="field-error" id="bkLocationError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="bkRequirements">Additional Requirements</label>
+              <textarea
+                id="bkRequirements"
+                name="requirements"
+                class="input-rounded"
+                rows="4"
+                placeholder="Describe tasks, accessibility needs, or instructions..."
+                required
+              ></textarea>
+              <span class="field-error" id="bkRequirementsError" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit-btn">
+              <span>Submit Booking Request</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </section>
+
+        <!-- Right: Generated Confirmation & Live Booking Status Tracker -->
+        <section class="booking-panel-card" aria-label="Booking Status Tracker">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Booking Status Tracker</h2>
+              <p class="panel-subtitle">
+                Statuses: Pending, Accepted, Rejected, Cancelled, Completed
+              </p>
+            </div>
+            <select
+              id="bkTrackerStatusFilter"
+              class="filter-select"
+              style="min-width: 150px;"
+              aria-label="Filter tracked bookings by status"
+            >
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <!-- Latest Submitted Booking Summary -->
+          <div id="bkGeneratedPreview" class="is-hidden"></div>
+
+          <!-- Accepted Booking Confirmation & Contact Card -->
+          <div id="bkConfirmationBox" class="is-hidden"></div>
+
+          <!-- Tracked Bookings List -->
+          <div id="bkStatusTrackerList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="auth-mini-footer">
+    <div class="container">
+      &copy; 2026 SAHAAYA Personal Assistant Booking Platform &bull;
+      <a href="assistant-dashboard.html">Assistant Portal</a> &bull;
+      <a href="customer-dashboard.html">Customer Portal</a>
+    </div>
+  </footer>
+
+  <script src="js/static-fallback.js?v=20261127r3"></script>
+  <script src="js/api.js?v=20261127r3"></script>
+  <script src="js/notifications.js?v=20261127r3"></script>
+  <script src="js/booking.js?v=20261127r3"></script>
+  <script src="js/chatbot.js?v=20261127r3"></script>
+</body>
+</html>
