@@ -23,7 +23,10 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get("SAHAAYA_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+    for host in os.environ.get(
+        "SAHAAYA_ALLOWED_HOSTS",
+        "127.0.0.1,localhost,sahaaya-life-care.vercel.app",
+    ).split(",")
     if host.strip()
 ]
 RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
