@@ -118,6 +118,71 @@
     }
   }
 
+  function bindChangePasswordForm() {
+    const form = document.getElementById("changePasswordForm");
+    if (!form) return;
+
+    const currentPassword = document.getElementById("currentPassword");
+    const newPassword = document.getElementById("newPassword");
+    const confirmPassword = document.getElementById("confirmNewPassword");
+    const feedback = document.getElementById("changePasswordFeedback");
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    function showFeedback(message, state) {
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.classList.remove("success", "error");
+      feedback.classList.add("show", state);
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!currentPassword || !newPassword || !confirmPassword) return;
+
+      const currentValue = currentPassword.value;
+      const newValue = newPassword.value;
+      const confirmValue = confirmPassword.value;
+
+      if (!currentValue) {
+        showFeedback("Enter your current password.", "error");
+        return;
+      }
+      if (newValue.length < 8 || !/[A-Za-z]/.test(newValue) || !/\d/.test(newValue)) {
+        showFeedback("Use at least 8 characters with a letter and a number.", "error");
+        return;
+      }
+      if (newValue !== confirmValue) {
+        showFeedback("New passwords do not match.", "error");
+        return;
+      }
+
+      if (submitButton) submitButton.disabled = true;
+      try {
+        const result = await window.SahaayaAPI.request("/api/accounts/change-password/", {
+          method: "POST",
+          body: JSON.stringify({
+            current_password: currentValue,
+            new_password: newValue,
+            confirm_password: confirmValue
+          })
+        });
+        const session = window.SahaayaAPI.getSession();
+        if (result.token && session) {
+          window.SahaayaAPI.setAuthSession(result.token, session);
+        }
+        form.reset();
+        showFeedback(result.message || "Password changed successfully.", "success");
+        showToast("Password changed successfully.");
+      } catch (err) {
+        showFeedback(err.message || "Unable to change password.", "error");
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
+  }
+
+  bindChangePasswordForm();
+
   function setMinBookingDates(selectors) {
     const todayISO = window.SahaayaBookings.getTodayLocalISO();
     selectors.forEach((id) => {

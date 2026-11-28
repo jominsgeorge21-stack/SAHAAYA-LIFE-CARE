@@ -525,6 +525,31 @@
       throw apiError("Authentication credentials were not provided.", 401);
     }
 
+    if (pathname === "/api/accounts/change-password/" && method === "POST") {
+      const users = readList(STORAGE_KEYS.USERS);
+      const index = users.findIndex((user) => user.id === currentUser.id);
+      if (index === -1) throw apiError("Account not found.", 404);
+      if (users[index].password_hash !== await hashPassword(body.current_password)) {
+        throw apiError("Current password is incorrect.", 400);
+      }
+
+      const newPassword = String(body.new_password || "");
+      if (newPassword.length < 8 || !/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword)) {
+        throw apiError("new password: Use at least 8 characters with a letter and a number.", 400);
+      }
+      if (newPassword !== String(body.confirm_password || "")) {
+        throw apiError("confirm password: New passwords do not match.", 400);
+      }
+      const newPasswordHash = await hashPassword(newPassword);
+      if (newPasswordHash === users[index].password_hash) {
+        throw apiError("new password: Choose a password you have not used before.", 400);
+      }
+
+      users[index].password_hash = newPasswordHash;
+      writeJson(STORAGE_KEYS.USERS, users);
+      return { message: "Password changed successfully." };
+    }
+
     // 6. Profile GET / PATCH
     const sanitizeCustomerProfile = (u) => ({
       id: u.id,

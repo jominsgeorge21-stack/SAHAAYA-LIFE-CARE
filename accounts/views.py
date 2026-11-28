@@ -1,6 +1,6 @@
 """API views for user registration, login, logout, profile management, and admin customer oversight."""
 
-from django.contrib.auth import login, logout
+from django.contrib.auth import login, logout, update_session_auth_hash
 from django.db.models import Q
 from rest_framework import status
 from rest_framework.authentication import SessionAuthentication, TokenAuthentication
@@ -14,6 +14,7 @@ from .models import User
 from .permissions import IsAdminRole
 from .serializers import (
     AdminCustomerSerializer,
+    ChangePasswordSerializer,
     LoginSerializer,
     PublicRegistrationSerializer,
     UserProfileSerializer,
@@ -169,6 +170,34 @@ class SessionStatusView(APIView):
                 "authenticated": True,
                 "token": token.key,
                 "user": user_payload,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class ChangePasswordView(APIView):
+    """Changes the authenticated user's password and rotates their API token."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        serializer = ChangePasswordSerializer(
+            data=request.data,
+            context={"request": request},
+        )
+        serializer.is_valid(raise_exception=True)
+
+        user = request.user
+        user.set_password(serializer.validated_data["new_password"])
+        user.save(update_fields=["password"])
+        update_session_auth_hash(request._request, user)
+
+        Token.objects.filter(user=user).delete()
+        token = Token.objects.create(user=user)
+        return Response(
+            {
+                "message": "Password changed successfully.",
+                "token": token.key,
             },
             status=status.HTTP_200_OK,
         )

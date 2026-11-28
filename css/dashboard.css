@@ -1204,6 +1204,18 @@
   color: var(--gray-600);
 }
 
+.password-change-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--dash-border);
+}
+
+.password-change-title {
+  margin-bottom: 0.4rem;
+  font-family: var(--font-heading);
+  color: var(--navy-900);
+}
+
 .switch-input {
   width: 44px;
   height: 24px;

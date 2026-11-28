@@ -3,6 +3,7 @@
 from django.contrib.auth import get_user_model
 from django.test import Client
 from rest_framework import status
+from rest_framework.authtoken.models import Token
 from rest_framework.test import APITestCase
 
 from assistants.models import AssistantProfile
@@ -12,6 +13,73 @@ User = get_user_model()
 
 class AccountsSecurityAndAuthTests(APITestCase):
     """Verifies role-based registration, public admin block, login routing, and permissions."""
+
+    def test_authenticated_user_can_change_password_and_keep_session(self):
+        user = User.objects.create_user(
+            email="password.change@example.com",
+            password="OriginalPassword123!",
+            role="customer",
+            full_name="Password Change",
+        )
+        old_token = Token.objects.create(user=user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {old_token.key}")
+
+        response = self.client.post(
+            "/api/accounts/change-password/",
+            {
+                "current_password": "OriginalPassword123!",
+                "new_password": "VioletRiver824!",
+                "confirm_password": "VioletRiver824!",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("VioletRiver824!"))
+        self.assertFalse(user.check_password("OriginalPassword123!"))
+        self.assertFalse(Token.objects.filter(key=old_token.key).exists())
+        self.assertNotEqual(response.data["token"], old_token.key)
+
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {response.data['token']}")
+        self.assertEqual(
+            self.client.get("/api/accounts/profile/").status_code,
+            status.HTTP_200_OK,
+        )
+
+    def test_change_password_rejects_wrong_current_password_and_mismatch(self):
+        user = User.objects.create_user(
+            email="password.reject@example.com",
+            password="OriginalPassword123!",
+            role="customer",
+            full_name="Password Reject",
+        )
+        token = Token.objects.create(user=user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token.key}")
+
+        wrong_current = self.client.post(
+            "/api/accounts/change-password/",
+            {
+                "current_password": "WrongPassword123!",
+                "new_password": "VioletRiver824!",
+                "confirm_password": "VioletRiver824!",
+            },
+            format="json",
+        )
+        mismatch = self.client.post(
+            "/api/accounts/change-password/",
+            {
+                "current_password": "OriginalPassword123!",
+                "new_password": "VioletRiver824!",
+                "confirm_password": "AmberSky231!",
+            },
+            format="json",
+        )
+
+        self.assertEqual(wrong_current.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(mismatch.status_code, status.HTTP_400_BAD_REQUEST)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("OriginalPassword123!"))
 
     def test_public_admin_registration_is_blocked(self):
         response = self.client.post(
