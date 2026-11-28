@@ -98,13 +98,20 @@ TEMPLATES = [
 WSGI_APPLICATION = "sahaaya_backend.wsgi.application"
 ASGI_APPLICATION = "sahaaya_backend.asgi.application"
 
-DATABASE_URL = os.environ.get("DATABASE_URL")
+DATABASE_URL = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL")
+if not DATABASE_URL and (IS_VERCEL or not DEBUG):
+    raise ImproperlyConfigured(
+        "Set DATABASE_URL (or POSTGRES_URL) to a persistent PostgreSQL database "
+        "when DEBUG is disabled or running on Vercel."
+    )
+
 if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
-            conn_max_age=600,
+            conn_max_age=0 if IS_VERCEL else 600,
             conn_health_checks=True,
+            ssl_require=IS_VERCEL,
         )
     }
 else:

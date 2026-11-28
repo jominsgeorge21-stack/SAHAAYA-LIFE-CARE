@@ -4,7 +4,7 @@
 
 SAHAAYA is a full-stack final-year engineering web project connecting clients with verified personal assistants for everyday support — daily errands, elder & companion care, appointment escorting, scheduling & administration, home organization, and event assistance.
 
-The platform is built with **HTML5**, **CSS3**, **Vanilla JavaScript**, **Python**, **Django**, **Django REST Framework**, and **SQLite** using a Navy Blue, Sky Blue, White, and Light Grey design theme. It initializes with an empty SQLite database (`0` fake users, `0` fake bookings) and generates dynamic PDF reports with **ReportLab**.
+The platform is built with **HTML5**, **CSS3**, **Vanilla JavaScript**, **Python**, **Django**, and **Django REST Framework** using a Navy Blue, Sky Blue, White, and Light Grey design theme. Local development uses SQLite; hosted deployments use PostgreSQL. It initializes with no fake users or bookings and generates dynamic PDF reports with **ReportLab**.
 
 ---
 
@@ -143,6 +143,20 @@ persistent production hosting.
 For an independently hosted frontend, set `SAHAAYA_CORS_ALLOWED_ORIGINS` on the Django
 service to the frontend's exact origin and configure `SAHAAYA_API_BASE` in the frontend
 to the Django service URL.
+
+## Deploying the Django App on Vercel with Neon
+
+Vercel's filesystem is not persistent, so configure a hosted PostgreSQL database rather
+than relying on the local SQLite fallback. In Vercel project settings, add:
+
+- `DATABASE_URL` (or `POSTGRES_URL`): Neon's pooled PostgreSQL connection URL.
+- `SAHAAYA_SECRET_KEY`: a long, unique secret for this deployment.
+- `DEBUG`: `false`.
+
+The app enforces TLS and disables persistent Django database connections on Vercel.
+Run `python manage.py migrate` against the configured Neon database before serving
+registration or login requests. If the database URL is missing in production, Django
+fails at startup instead of silently using ephemeral SQLite storage.
 
 ## Deploying to Netlify (Static Mode vs. Live Django Backend)
 
